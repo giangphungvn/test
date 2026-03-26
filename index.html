@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Card - Giang Phung</title>
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #1e293b;
+      --card: rgba(15, 23, 42, 0.72);
+      --line: rgba(148, 163, 184, 0.35);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent2: #38bdf8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.28), transparent 35%),
+        radial-gradient(circle at 90% 10%, rgba(34, 211, 238, 0.2), transparent 30%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(720px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.55);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 28px 28px 16px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 22px;
+      border: 2px solid rgba(34, 211, 238, 0.8);
+      object-fit: cover;
+      box-shadow: 0 10px 24px rgba(34, 211, 238, 0.25);
+    }
+
+    .name {
+      margin: 0;
+      font-size: 1.7rem;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .info {
+      padding: 20px 28px 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .item {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    .label {
+      color: var(--muted);
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .value {
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .value a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .verification {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(56, 189, 248, 0.16));
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .code {
+      color: var(--accent2);
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+
+    @media (max-width: 640px) {
+      .header { flex-direction: column; text-align: center; }
+      .info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-label="Hồ sơ học viên">
+    <section class="header">
+      <img
+        class="avatar"
+        src="https://trangden.vn/agentsee/lop-hoc/api/avatars/2110_avatar_md.jpg"
+        alt="Avatar của Giang Phung"
+      />
+      <div>
+        <h1 class="name">giang phung Phung Giang</h1>
+        <p class="subtitle">Profile Card - AI AgentSee</p>
+      </div>
+    </section>
+
+    <section class="info">
+      <article class="item">
+        <span class="label">Email</span>
+        <div class="value">giangphung91@gmail.com</div>
+      </article>
+
+      <article class="item">
+        <span class="label">Số điện thoại</span>
+        <div class="value">0935153015</div>
+      </article>
+
+      <article class="item">
+        <span class="label">Ngày sinh</span>
+        <div class="value">1991-09-01</div>
+      </article>
+
+      <article class="item">
+        <span class="label">Facebook</span>
+        <div class="value"><a href="#" aria-label="Facebook chưa cập nhật">Chưa cập nhật</a></div>
+      </article>
+
+      <article class="item verification">
+        <span class="label">Verification Code</span>
+        <div class="code">34521B15</div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
